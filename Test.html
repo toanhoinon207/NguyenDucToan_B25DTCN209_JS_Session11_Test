@@ -7,19 +7,35 @@
 </head>
     <body>
         <script>
-            let orders=["Đơn hàng A","Đơn hàng B","Đơn hàng C","Đơn hàng D","Đơn hàng E"];
-            let revenues=[1500,2800,1200,-500,3200];
-            let orderReports=orders.map(function(order,index){
-                return `${order} mang về ${revenues[index]} USD`;
+            let products=[
+                {id:"P01",name:"Laptop MacBook Pro M3",price:2000,category:"Laptop",inStock:true},
+                {id:"P02",name:"Chuột không dây Logitech",price:45,category:"Phụ kiện",inStock:true},
+                {id:"P03",name:"Bàn phím cơ Keychron",price:95,category:"Phụ kiện",inStock:false},
+                {id:"P04",name:"Màn hình Dell UltraSharp",price:450,category:"Màn hình",inStock:true},
+                {id:"P05",name:"Tai nghe Sony WH-1000XM5",price:350,category:"Phụ kiện",inStock:true},
+            ];
+            let findProduct=products.find(p=>p.id==="P03")
+            if(findProduct){
+                console.log("--- THÔNG TIN SẢN PHẨM P03 ---");
+                console.log(`ID: ${findProduct.id}`);
+                console.log(`Tên: ${findProduct.name}`);
+                console.log(`Giá: ${findProduct.price}`);
+                console.log(`Phân loại: ${findProduct.category}`);
+                console.log(`Trạng thái còn hàng: ${findProduct.inStock}`);
+            }else{
+                console.log("Không tìm thấy sản phẩm nào!");
+            }
+            let allAbove0=products.every(p=>p.price>0)
+            if(allAbove0){
+                console.log("Dữ liệu bảng giá hợp lệ!");
+            }else{
+                console.log("Phát hiện sản phẩm chưa cập nhật giá!");
+            }
+            let catalogDisplay=products.map((p)=>{
+                let inStock=p.inStock==="true"?"Còn hàng":"Hết hàng";
+                return `${p.name} - Giá: $${p.price} | Trạng thái: ${inStock}`;
             });
-            console.log(orderReports);
-            let delNegativeNum=revenues.filter(function(revenue){
-                return revenue>0;
-            });
-            let totalRevenue=delNegativeNum.reduce(function(sum,revenue){
-                return sum+revenue;
-            },0);
-            console.log(`Tổng doanh thu: ${totalRevenue}`);
+            console.log(`${catalogDisplay.join("\n")}`);
         </script>
     </body>
 </html>
